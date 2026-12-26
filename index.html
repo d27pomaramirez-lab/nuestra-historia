@@ -8,7 +8,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
@@ -22,16 +22,16 @@
 
 <!-- ===== HERO ===== -->
 <header class="hero">
-  <p class="hero__eyebrow">NUESTRA HISTORIA</p>
-  <div class="hero__frame">
-    <img src="assets/images/portada.jpg" alt="Diego y Camila" class="hero__photo"
-         onerror="this.style.display='none'; this.parentElement.classList.add('hero__frame--empty')">
-  </div>
-  <h1 class="hero__title">Diego <span class="hero__amp">&amp;</span> Camila</h1>
-  <p class="hero__subtitle">El inicio de una linda historia que contar cariño</p>
-  <div class="counter">
-    <span class="counter__number" id="counter-number">0</span>
-    <span class="counter__label">días juntos</span>
+  <div class="hero__bg" style="background-image:url(assets/images/portada.jpg)"></div>
+  <div class="hero__overlay"></div>
+  <div class="hero__content">
+    <p class="hero__eyebrow">NUESTRA HISTORIA</p>
+    <h1 class="hero__title">Diego <span class="hero__amp">&amp;</span> Camila</h1>
+    <p class="hero__subtitle">El inicio de una linda historia que contar cariño</p>
+    <div class="counter">
+      <span class="counter__number" id="counter-number">0</span>
+      <span class="counter__label">días juntos</span>
+    </div>
   </div>
 </header>
 
@@ -50,35 +50,57 @@
 <section class="moments" id="momentos">
   <h2 class="section-title">Nuestros Momentos</h2>
   <p class="section-subtitle">Los capítulos de nuestra historia</p>
-  <div class="moments__list" id="moments-list"></div>
+  <div class="moments__track" id="moments-track"></div>
 </section>
 
-<!-- ===== ÁLBUM ===== -->
-<section class="album" id="album">
-  <h2 class="section-title">Nuestros Recuerdos</h2>
-  <p class="section-subtitle">Una galería de todo lo que hemos vivido juntos</p>
-
-  <div class="album__tabs" id="album-tabs"></div>
-
-  <div class="album__grid" id="album-grid"></div>
-
-  <p class="album__empty" id="album-empty" hidden>
-    No hay fotos en esta categoría aún. Agrega la primera con el botón +
+<!-- ===== ÁLBUMES ===== -->
+<section class="albums" id="albums">
+  <h2 class="section-title">Nuestros Álbumes</h2>
+  <p class="section-subtitle">Cada álbum guarda recuerdos especiales</p>
+  <div class="albums__grid" id="albums-grid"></div>
+  <p class="albums__empty" id="albums-empty" hidden>
+    No hay álbumes aún. Entra al modo edición para crear el primero.
   </p>
-
-  <div class="album__setup" id="album-setup" hidden>
-    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-      <path d="M12 15C13.6569 15 15 13.6569 15 12C15 10.3431 13.6569 9 12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15Z"/>
-      <path d="M19.4 15C19.1277 15.6171 19.2583 16.3378 19.73 16.82L19.79 16.88C20.1656 17.2551 20.3766 17.7642 20.3766 18.295C20.3766 18.8258 20.1656 19.3349 19.79 19.71C19.4149 20.0856 18.9058 20.2966 18.375 20.2966C17.8442 20.2966 17.3351 20.0856 16.96 19.71L16.9 19.65C16.4178 19.1783 15.6971 19.0477 15.08 19.32C14.4755 19.5791 14.0826 20.1724 14.08 20.83V21C14.08 22.1046 13.1846 23 12.08 23C10.9754 23 10.08 22.1046 10.08 21V20.91C10.0642 20.2327 9.63587 19.6339 9 19.4C8.38291 19.1277 7.66219 19.2583 7.18 19.73L7.12 19.79C6.74486 20.1656 6.23582 20.3766 5.705 20.3766C5.17418 20.3766 4.66514 20.1656 4.29 19.79C3.91445 19.4149 3.70343 18.9058 3.70343 18.375C3.70343 17.8442 3.91445 17.3351 4.29 16.96L4.35 16.9C4.82167 16.4178 4.95235 15.6971 4.68 15.08C4.42093 14.4755 3.82764 14.0826 3.17 14.08H3C1.89543 14.08 1 13.1846 1 12.08C1 10.9754 1.89543 10.08 3 10.08H3.09C3.76733 10.0642 4.36613 9.63587 4.6 9C4.87235 8.38291 4.74167 7.66219 4.27 7.18L4.21 7.12C3.83445 6.74486 3.62343 6.23582 3.62343 5.705C3.62343 5.17418 3.83445 4.66514 4.21 4.29C4.58514 3.91445 5.09418 3.70343 5.625 3.70343C6.15582 3.70343 6.66486 3.91445 7.04 4.29L7.1 4.35C7.58219 4.82167 8.30291 4.95235 8.92 4.68H9C9.60453 4.42093 9.99738 3.82764 10 3.17V3C10 1.89543 10.8954 1 12 1C13.1046 1 14 1.89543 14 3V3.09C14.0026 3.74764 14.3955 4.34093 15 4.6C15.6171 4.87235 16.3378 4.74167 16.82 4.27L16.88 4.21C17.2551 3.83445 17.7642 3.62343 18.295 3.62343C18.8258 3.62343 19.3349 3.83445 19.71 4.21C20.0856 4.58514 20.2966 5.09418 20.2966 5.625C20.2966 6.15582 20.0856 6.66486 19.71 7.04L19.65 7.1C19.1783 7.58219 19.0477 8.30291 19.32 8.92V9C19.5791 9.60453 20.1724 9.99738 20.83 10H21C22.1046 10 23 10.8954 23 12C23 13.1046 22.1046 14 21 14H20.91C20.2524 14.0026 19.6591 14.3955 19.4 15Z"/>
-    </svg>
-    <p>Configura Firebase para habilitar el álbum de fotos</p>
+  <div class="albums__setup" id="albums-setup" hidden>
+    <p>Configura Firebase para habilitar los álbumes</p>
     <small>Revisa las instrucciones en firebase-config.js</small>
   </div>
 </section>
 
+<!-- ===== VISTA DE ÁLBUM ===== -->
+<section class="album-view" id="album-view" hidden>
+  <div class="album-view__header" id="album-view-header">
+    <button class="album-view__back" id="album-back" aria-label="Volver">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M19 12H5M12 19L5 12L12 5"/></svg>
+      Álbumes
+    </button>
+    <h2 class="album-view__title" id="album-view-title"></h2>
+    <p class="album-view__desc" id="album-view-desc"></p>
+  </div>
+
+  <div class="album-view__viewer" id="album-viewer" hidden>
+    <div class="album-view__stage">
+      <img class="album-view__photo" id="viewer-photo" alt="">
+      <button class="album-view__nav album-view__nav--prev" id="viewer-prev" aria-label="Anterior">&#8249;</button>
+      <button class="album-view__nav album-view__nav--next" id="viewer-next" aria-label="Siguiente">&#8250;</button>
+      <span class="album-view__counter" id="viewer-counter"></span>
+      <button class="album-view__fullscreen" id="viewer-fullscreen" aria-label="Pantalla completa">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg>
+      </button>
+    </div>
+    <p class="album-view__caption" id="viewer-caption"></p>
+  </div>
+
+  <div class="album-view__thumbs" id="album-thumbs"></div>
+
+  <p class="album-view__empty" id="album-photos-empty" hidden>
+    No hay fotos en este álbum aún. Usa el botón + para agregar la primera.
+  </p>
+</section>
+
 <!-- ===== FRASES ===== -->
 <section class="quotes" id="frases">
-  <h2 class="section-title section-title--light">Para ti, mi amor</h2>
+  <h2 class="section-title">Para ti, mi amor</h2>
   <div class="quotes__grid" id="quotes-grid"></div>
 </section>
 
@@ -91,6 +113,38 @@
   <p class="closing__note">Esta página se irá actualizando con momentos y álbumes de nosotros, así que si queremos que se vea lindo pues tomemonos muchas fotitos preciosa ♡</p>
 </footer>
 
+<!-- ===== MODAL: CREAR ÁLBUM ===== -->
+<div class="modal" id="modal-category" hidden>
+  <div class="modal__backdrop" data-close="modal-category"></div>
+  <div class="modal__dialog">
+    <div class="modal__header">
+      <h3 class="modal__title">Nuevo álbum</h3>
+      <button class="modal__close" data-close="modal-category" aria-label="Cerrar">&times;</button>
+    </div>
+    <form class="modal__body" id="form-category">
+      <div class="form-group">
+        <label for="cat-name">Nombre del álbum</label>
+        <input type="text" id="cat-name" placeholder="Ej: Citas, Templo, Familia" required>
+      </div>
+      <div class="form-group">
+        <label for="cat-desc">Descripción (opcional)</label>
+        <input type="text" id="cat-desc" placeholder="Una frase corta sobre este álbum">
+      </div>
+      <div class="form-group">
+        <label class="upload-dropzone" id="cat-dropzone">
+          <input type="file" id="cat-cover" accept="image/*">
+          <div class="upload-dropzone__placeholder" id="cat-placeholder">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15L16 10L5 21"/></svg>
+            <span>Foto de portada (opcional)</span>
+          </div>
+          <img id="cat-preview" class="upload-dropzone__preview" hidden alt="Vista previa">
+        </label>
+      </div>
+      <button type="submit" class="btn btn--primary" id="btn-create-cat">Crear álbum</button>
+    </form>
+  </div>
+</div>
+
 <!-- ===== MODAL: SUBIR FOTO ===== -->
 <div class="modal" id="modal-upload" hidden>
   <div class="modal__backdrop" data-close="modal-upload"></div>
@@ -101,10 +155,6 @@
     </div>
     <form class="modal__body" id="form-upload">
       <div class="form-group">
-        <label for="upload-category">Categoría</label>
-        <select id="upload-category" required></select>
-      </div>
-      <div class="form-group">
         <label for="upload-caption">Descripción (opcional)</label>
         <input type="text" id="upload-caption" placeholder="Ej: Nuestro date en Barranco">
       </div>
@@ -112,11 +162,7 @@
         <label class="upload-dropzone" id="upload-dropzone">
           <input type="file" id="upload-file" accept="image/*" required>
           <div class="upload-dropzone__placeholder" id="dropzone-placeholder">
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
-              <circle cx="8.5" cy="8.5" r="1.5"/>
-              <path d="M21 15L16 10L5 21"/>
-            </svg>
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15L16 10L5 21"/></svg>
             <span>Toca para elegir una foto</span>
           </div>
           <img id="upload-preview" class="upload-dropzone__preview" hidden alt="Vista previa">
@@ -142,12 +188,10 @@
   <div class="lightbox__content">
     <img class="lightbox__img" id="lightbox-img" alt="">
     <p class="lightbox__caption" id="lightbox-caption"></p>
+    <span class="lightbox__counter" id="lightbox-counter"></span>
   </div>
   <button class="lightbox__delete" id="lightbox-delete" hidden aria-label="Eliminar foto">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <polyline points="3 6 5 6 21 6"/>
-      <path d="M19 6V20C19 21.1 18.1 22 17 22H7C5.9 22 5 21.1 5 20V6M8 6V4C8 2.9 8.9 2 10 2H14C15.1 2 16 2.9 16 4V6"/>
-    </svg>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6V20a2 2 0 01-2 2H7a2 2 0 01-2-2V6M8 6V4a2 2 0 012-2h4a2 2 0 012 2v6"/></svg>
     Eliminar
   </button>
 </div>
@@ -161,7 +205,7 @@
       <button class="modal__close" data-close="modal-password" aria-label="Cerrar">&times;</button>
     </div>
     <div class="modal__body">
-      <p class="modal__desc">Ingresa la contraseña para agregar o eliminar fotos</p>
+      <p class="modal__desc">Ingresa la contraseña para editar</p>
       <div class="form-group">
         <input type="password" id="admin-password" placeholder="Contraseña" autocomplete="off">
       </div>
@@ -172,20 +216,14 @@
 </div>
 
 <!-- ===== FABs ===== -->
-<button class="fab fab--add" id="fab-add" hidden title="Agregar foto" aria-label="Agregar foto">
-  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
-    <path d="M12 5V19M5 12H19"/>
-  </svg>
+<button class="fab fab--add" id="fab-add" hidden title="Agregar" aria-label="Agregar">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5V19M5 12H19"/></svg>
 </button>
 
 <button class="fab fab--admin" id="fab-admin" title="Modo edición" aria-label="Modo edición">
-  <svg class="fab__icon-lock" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
     <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
     <path d="M7 11V7C7 4.24 9.24 2 12 2C14.76 2 17 4.24 17 7V11"/>
-  </svg>
-  <svg class="fab__icon-unlock" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden>
-    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
-    <path d="M7 11V7C7 4.24 9.24 2 12 2C14.76 2 17 4.24 17 7"/>
   </svg>
 </button>
 

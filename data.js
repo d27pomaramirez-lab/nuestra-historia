@@ -1,12 +1,3 @@
-const CATEGORIAS = [
-  { id: 'todas', nombre: 'Todas' },
-  { id: 'citas', nombre: 'Citas' },
-  { id: 'templo', nombre: 'Templo' },
-  { id: 'familia', nombre: 'Familia' },
-  { id: 'iglesia', nombre: 'Iglesia' },
-  { id: 'especiales', nombre: 'Especiales' },
-];
-
 const MOMENTOS = [
   {
     fecha: 'El inicio de todo',
