@@ -29,8 +29,24 @@
     <h1 class="hero__title">Diego <span class="hero__amp">&amp;</span> Camila</h1>
     <p class="hero__subtitle">El inicio de una linda historia que contar cariño</p>
     <div class="counter">
-      <span class="counter__number" id="counter-number">0</span>
-      <span class="counter__label">días juntos</span>
+      <div class="counter__units">
+        <div class="counter__unit">
+          <span class="counter__number" id="counter-months">0</span>
+          <span class="counter__label">meses</span>
+        </div>
+        <div class="counter__unit">
+          <span class="counter__number" id="counter-days">0</span>
+          <span class="counter__label">días</span>
+        </div>
+        <div class="counter__unit">
+          <span class="counter__number" id="counter-hours">0</span>
+          <span class="counter__label">horas</span>
+        </div>
+        <div class="counter__unit">
+          <span class="counter__number" id="counter-minutes">0</span>
+          <span class="counter__label">minutos</span>
+        </div>
+      </div>
     </div>
   </div>
 </header>
@@ -50,7 +66,11 @@
 <section class="moments" id="momentos">
   <h2 class="section-title">Nuestros Momentos</h2>
   <p class="section-subtitle">Los capítulos de nuestra historia</p>
-  <div class="moments__track" id="moments-track"></div>
+  <div class="moments__wrapper">
+    <button class="moments__arrow moments__arrow--prev" id="moments-prev" aria-label="Anterior">&#8249;</button>
+    <div class="moments__track" id="moments-track"></div>
+    <button class="moments__arrow moments__arrow--next" id="moments-next" aria-label="Siguiente">&#8250;</button>
+  </div>
 </section>
 
 <!-- ===== ÁLBUMES ===== -->
@@ -59,7 +79,7 @@
   <p class="section-subtitle">Cada álbum guarda recuerdos especiales</p>
   <div class="albums__grid" id="albums-grid"></div>
   <p class="albums__empty" id="albums-empty" hidden>
-    No hay álbumes aún. Entra al modo edición para crear el primero.
+    No hay álbumes aún
   </p>
   <div class="albums__setup" id="albums-setup" hidden>
     <p>Configura Firebase para habilitar los álbumes</p>

@@ -13,4 +13,4 @@ const FIREBASE_CONFIG = {
 
 const ADMIN_PASSWORD = "diegoycamila2026";
 
-const FECHA_INICIO = new Date(2026, 4, 22);
+const FECHA_INICIO = new Date(2026, 7, 8, 15, 0, 0);

@@ -16,11 +16,14 @@
   // ===== INIT =====
   function init() {
     updateCounter();
+    setInterval(updateCounter, 60000);
     renderMoments();
     renderQuotes();
     initFirebase();
     initPetals();
     initEventListeners();
+    initAutoScroll();
+    initDragScroll();
     scheduleAnimations();
   }
 
@@ -62,9 +65,33 @@
   // ===== COUNTER =====
   function updateCounter() {
     var now = new Date();
-    var days = Math.floor((now - FECHA_INICIO) / 86400000);
-    var counter = el('counter-number');
-    if (counter && days >= 0) counter.textContent = days;
+    var start = FECHA_INICIO;
+    if (now < start) return;
+
+    var months = (now.getFullYear() - start.getFullYear()) * 12 + (now.getMonth() - start.getMonth());
+    var tempDate = new Date(start.getTime());
+    tempDate.setMonth(tempDate.getMonth() + months);
+    if (tempDate > now) {
+      months--;
+      tempDate = new Date(start.getTime());
+      tempDate.setMonth(tempDate.getMonth() + months);
+    }
+
+    var diff = now - tempDate;
+    var days = Math.floor(diff / 86400000);
+    diff -= days * 86400000;
+    var hours = Math.floor(diff / 3600000);
+    diff -= hours * 3600000;
+    var minutes = Math.floor(diff / 60000);
+
+    var em = el('counter-months');
+    var ed = el('counter-days');
+    var eh = el('counter-hours');
+    var emin = el('counter-minutes');
+    if (em) em.textContent = months;
+    if (ed) ed.textContent = days;
+    if (eh) eh.textContent = hours;
+    if (emin) emin.textContent = minutes;
   }
 
   // ===== MOMENTS =====
@@ -73,7 +100,17 @@
     if (!track) return;
 
     var html = '';
-    MOMENTOS.forEach(function (m) {
+    MOMENTOS.forEach(function (m, idx) {
+      if (idx === 0) {
+        html += '<article class="moment-card moment-card--intro">';
+        html += '<div class="moment-card__body">';
+        html += '<span class="moment-card__icon">\u2726</span>';
+        html += '<h3 class="moment-card__title">' + esc(m.titulo) + '</h3>';
+        html += '<p class="moment-card__date">' + esc(m.fecha) + '</p>';
+        html += '</div></article>';
+        return;
+      }
+
       var hasImg = !!m.imagen;
       var cls = hasImg ? 'moment-card moment-card--has-image' : 'moment-card moment-card--text-only';
 
@@ -685,6 +722,25 @@
         if (Math.abs(diff) > 60) viewerNav(diff > 0 ? 1 : -1);
       }, { passive: true });
     }
+
+    // Moments carousel arrows
+    var prevArrow = el('moments-prev');
+    var nextArrow = el('moments-next');
+    if (prevArrow && nextArrow) {
+      var mTrack = el('moments-track');
+      prevArrow.addEventListener('click', function () {
+        stopAutoScroll();
+        var card = mTrack.querySelector('.moment-card');
+        if (card) mTrack.scrollBy({ left: -(card.offsetWidth + 20), behavior: 'smooth' });
+        setTimeout(startAutoScroll, 5000);
+      });
+      nextArrow.addEventListener('click', function () {
+        stopAutoScroll();
+        var card = mTrack.querySelector('.moment-card');
+        if (card) mTrack.scrollBy({ left: card.offsetWidth + 20, behavior: 'smooth' });
+        setTimeout(startAutoScroll, 5000);
+      });
+    }
   }
 
   // ===== HELPERS =====
@@ -695,6 +751,69 @@
     var d = document.createElement('div');
     d.textContent = str;
     return d.innerHTML;
+  }
+
+  // ===== AUTO SCROLL =====
+  var autoScrollTimer = null;
+
+  function stopAutoScroll() {
+    clearInterval(autoScrollTimer);
+    autoScrollTimer = null;
+  }
+
+  function startAutoScroll() {
+    var track = el('moments-track');
+    if (!track || autoScrollTimer) return;
+    autoScrollTimer = setInterval(function () {
+      var card = track.querySelector('.moment-card');
+      if (!card) return;
+      var step = card.offsetWidth + 20;
+      var max = track.scrollWidth - track.clientWidth;
+      if (track.scrollLeft >= max - 10) {
+        track.scrollTo({ left: 0, behavior: 'smooth' });
+      } else {
+        track.scrollBy({ left: step, behavior: 'smooth' });
+      }
+    }, 5000);
+  }
+
+  function initAutoScroll() {
+    var track = el('moments-track');
+    if (!track || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    startAutoScroll();
+    track.addEventListener('mouseenter', stopAutoScroll);
+    track.addEventListener('mouseleave', startAutoScroll);
+    track.addEventListener('touchstart', stopAutoScroll, { passive: true });
+    track.addEventListener('touchend', function () {
+      setTimeout(startAutoScroll, 3000);
+    }, { passive: true });
+  }
+
+  function initDragScroll() {
+    var track = el('moments-track');
+    if (!track) return;
+
+    var isDown = false, startX, sl;
+
+    track.addEventListener('mousedown', function (e) {
+      isDown = true;
+      track.classList.add('is-dragging');
+      startX = e.pageX - track.offsetLeft;
+      sl = track.scrollLeft;
+    });
+    document.addEventListener('mouseup', function () {
+      if (isDown) {
+        isDown = false;
+        track.classList.remove('is-dragging');
+      }
+    });
+    track.addEventListener('mousemove', function (e) {
+      if (!isDown) return;
+      e.preventDefault();
+      var x = e.pageX - track.offsetLeft;
+      track.scrollLeft = sl - (x - startX);
+    });
   }
 
   // ===== START =====
